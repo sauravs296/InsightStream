@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InsightStream | AI Business Intelligence</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/alasql@4.6.6/dist/alasql.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">✦ InsightStream</div>
+      <p class="side-label">WORKSPACE</p>
+      <button class="nav active">▦ Dashboard</button>
+      <button class="nav" id="historyBtn">◷ Query History</button>
+      <div class="sidebar-bottom">
+        <p class="side-label">DATA SOURCE</p>
+        <label class="upload-side" for="csvFile">＋ Upload CSV</label>
+        <input type="file" id="csvFile" accept=".csv" hidden>
+        <p class="small" id="fileStatus">No dataset loaded</p>
+      </div>
+      <div class="profile"> <div class="avatar">S</div><div><b>My Workspace</b><small>Free Plan</small></div></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><span class="muted">Workspace /</span> Dashboard</div>
+        <span class="status"><i></i> System Online</span>
+      </header>
+
+      <section class="welcome">
+        <div>
+          <p class="eyebrow">YOUR AI DATA ASSISTANT</p>
+          <h1>Turn your data into <span>insights.</span></h1>
+          <p class="muted">Upload your data, ask questions in plain English, and discover what matters.</p>
+        </div>
+        <label class="primary-btn" for="csvFile">↑ Upload Dataset</label>
+      </section>
+
+      <section class="stats">
+        <div class="stat-card"><p>DATASET</p><h2 id="datasetName">No dataset</h2><small>Current source</small></div>
+        <div class="stat-card"><p>TOTAL ROWS</p><h2 id="rowCount">0</h2><small>Records loaded</small></div>
+        <div class="stat-card"><p>TOTAL COLUMNS</p><h2 id="columnCount">0</h2><small>Available fields</small></div>
+        <div class="stat-card"><p>QUERIES RUN</p><h2 id="queryCount">0</h2><small>Analysis requests</small></div>
+      </section>
+
+      <section class="content-grid">
+        <div class="panel chat-panel">
+          <div class="panel-heading">
+            <div><h3>✦ Ask InsightStream</h3><p class="muted">Your conversational data analyst</p></div>
+            <span class="ai-tag">AI ASSISTANT</span>
+          </div>
+          <div class="chat-body" id="chatBody">
+            <div class="assistant-message">
+              <div class="avatar ai-avatar">✦</div>
+              <div><b>Hello! I'm InsightStream.</b><p>Upload a CSV dataset and ask me questions about your business data.</p></div>
+            </div>
+            <div class="suggestions">
+              <button class="suggestion">Show me the first 10 rows</button>
+              <button class="suggestion">How many records are there?</button>
+              <button class="suggestion">Show summary of my data</button>
+            </div>
+          </div>
+          <form id="queryForm" class="chat-input">
+            <input id="questionInput" placeholder="Ask a question about your data..." autocomplete="off">
+            <button type="submit">↑</button>
+          </form>
+          <p class="input-hint">Enter to send · Upload a CSV to get started</p>
+        </div>
+
+        <div class="panel schema-panel">
+          <div class="panel-heading"><div><h3>Data Explorer</h3><p class="muted">Dataset structure</p></div></div>
+          <div id="schemaContent" class="empty-state">No dataset loaded yet.<br>Upload a CSV file to explore its columns.</div>
+        </div>
+      </section>
+
+      <section class="panel results-panel">
+        <div class="panel-heading"><div><h3>Analysis Results</h3><p class="muted">Your query output appears here</p></div></div>
+        <div id="resultsContent" class="empty-state">Your data analysis results will appear here.</div>
+        <div class="chart-container"><canvas id="resultChart"></canvas></div>
+      </section>
+      <footer>InsightStream · AI-Powered Conversational Business Intelligence</footer>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
