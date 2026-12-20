@@ -1,23 +1,32 @@
 
-export default async function handler(req, res) {
-  // Only allow POST requests
-  if (req.method !== "POST") {
-    return res.status(405).json({
-      error: "Method not allowed"
+export default async (req) => {
+  const headers = {
+    "Content-Type": "application/json"
+  };
+
+  const send = (data, status = 200) => {
+    return new Response(JSON.stringify(data), {
+      status,
+      headers
     });
+  };
+
+  // Allow only POST requests
+  if (req.method !== "POST") {
+    return send({ error: "Method not allowed" }, 405);
   }
 
   try {
-    // Read API key securely from Vercel
+    // Read API key from Netlify environment variables
     const apiKey = process.env.GEMINI_API_KEY;
 
     if (!apiKey) {
-      return res.status(500).json({
+      return send({
         error: "Gemini API key is not configured."
-      });
+      }, 500);
     }
 
-    const { question, columns, sampleRows } = req.body || {};
+    const { question, columns, sampleRows } = await req.json();
 
     // Validate incoming data
     if (
@@ -28,12 +37,12 @@ export default async function handler(req, res) {
       columns.length === 0 ||
       !Array.isArray(sampleRows)
     ) {
-      return res.status(400).json({
+      return send({
         error: "Invalid question or dataset information."
-      });
+      }, 400);
     }
 
-    // Prepare instructions for Gemini
+    // Prepare Gemini prompt
     const prompt = `
 You are InsightStream, an expert business data analyst.
 
@@ -79,21 +88,16 @@ Return JSON only in this format:
       "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",
       {
         method: "POST",
-
         headers: {
           "Content-Type": "application/json",
           "x-goog-api-key": apiKey
         },
-
         body: JSON.stringify({
           contents: [
             {
-              parts: [
-                { text: prompt }
-              ]
+              parts: [{ text: prompt }]
             }
           ],
-
           generationConfig: {
             responseMimeType: "application/json"
           }
@@ -103,13 +107,13 @@ Return JSON only in this format:
 
     const data = await response.json();
 
-    // Handle Gemini API errors
+    // Handle Gemini errors
     if (!response.ok) {
       console.error("Gemini API error:", data.error?.message);
 
-      return res.status(502).json({
+      return send({
         error: "Gemini API request failed. Check your API configuration."
-      });
+      }, 502);
     }
 
     // Extract Gemini response
@@ -117,7 +121,9 @@ Return JSON only in this format:
       data.candidates?.[0]?.content?.parts?.[0]?.text;
 
     if (!output) {
-      throw new Error("Gemini returned an empty response.");
+      return send({
+        error: "Gemini returned an empty response."
+      }, 502);
     }
 
     const result = JSON.parse(output);
@@ -130,12 +136,14 @@ Return JSON only in this format:
       !/\bFROM\s+dataset\b/i.test(sql) ||
       /;|--|\/\*|\*\/|\b(INSERT|UPDATE|DELETE|DROP|ALTER|CREATE|TRUNCATE|EXEC|EXECUTE|INTO|UNION|JOIN)\b/i.test(sql)
     ) {
-      throw new Error("Invalid SQL query generated.");
+      return send({
+        error: "Invalid SQL query generated."
+      }, 400);
     }
 
-    // Return query and explanation
-    return res.status(200).json({
-      sql: sql,
+    // Return SQL and explanation
+    return send({
+      sql,
       explanation:
         typeof result.explanation === "string"
           ? result.explanation
@@ -143,10 +151,10 @@ Return JSON only in this format:
     });
 
   } catch (error) {
-    console.error("Server error:", error.message);
+    console.error("Netlify function error:", error);
 
-    return res.status(500).json({
+    return send({
       error: "Unable to process your question. Please try again."
-    });
+    }, 500);
   }
-}
+};

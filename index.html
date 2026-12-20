@@ -4,89 +4,313 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="InsightStream - AI-powered conversational business intelligence dashboard. Upload CSV data and discover business insights using natural language.">
+
   <title>InsightStream | AI Business Intelligence</title>
+
   <link rel="stylesheet" href="style.css">
+
+  <!-- CSV Parser -->
   <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+
+  <!-- SQL Engine -->
   <script src="https://cdn.jsdelivr.net/npm/alasql@4.6.6/dist/alasql.min.js"></script>
+
+  <!-- Charts -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
 </head>
+
 <body>
+
   <div class="app">
+
+    <!-- SIDEBAR -->
     <aside class="sidebar">
+
       <div class="brand">✦ InsightStream</div>
+
       <p class="side-label">WORKSPACE</p>
-      <button class="nav active">▦ Dashboard</button>
-      <button class="nav" id="historyBtn">◷ Query History</button>
+
+      <button class="nav active" type="button">
+        ▦ Dashboard
+      </button>
+
+      <button class="nav" id="historyBtn" type="button">
+        ◷ Query History
+      </button>
+
       <div class="sidebar-bottom">
+
         <p class="side-label">DATA SOURCE</p>
-        <label class="upload-side" for="csvFile">＋ Upload CSV</label>
-        <input type="file" id="csvFile" accept=".csv" hidden>
-        <p class="small" id="fileStatus">No dataset loaded</p>
+
+        <label class="upload-side" for="csvFile">
+          ＋ Upload CSV
+        </label>
+
+        <input
+          type="file"
+          id="csvFile"
+          accept=".csv,text/csv"
+          hidden
+        >
+
+        <p class="small" id="fileStatus">
+          No dataset loaded
+        </p>
+
       </div>
-      <div class="profile"> <div class="avatar">S</div><div><b>My Workspace</b><small>Free Plan</small></div></div>
+
+      <div class="profile">
+
+        <div class="avatar">S</div>
+
+        <div>
+          <b>My Workspace</b>
+          <small>Free Plan</small>
+        </div>
+
+      </div>
+
     </aside>
 
+
+    <!-- MAIN DASHBOARD -->
     <main class="main">
+
+      <!-- TOPBAR -->
       <header class="topbar">
-        <div><span class="muted">Workspace /</span> Dashboard</div>
-        <span class="status"><i></i> System Online</span>
+
+        <div>
+          <span class="muted">Workspace /</span>
+          Dashboard
+        </div>
+
+        <span class="status">
+          <i></i>
+          System Online
+        </span>
+
       </header>
 
+
+      <!-- WELCOME SECTION -->
       <section class="welcome">
+
         <div>
-          <p class="eyebrow">YOUR AI DATA ASSISTANT</p>
-          <h1>Turn your data into <span>insights.</span></h1>
-          <p class="muted">Upload your data, ask questions in plain English, and discover what matters.</p>
+
+          <p class="eyebrow">
+            YOUR AI DATA ASSISTANT
+          </p>
+
+          <h1>
+            Turn your data into <span>insights.</span>
+          </h1>
+
+          <p class="muted">
+            Upload your data, ask questions in plain English,
+            and discover what matters.
+          </p>
+
         </div>
-        <label class="primary-btn" for="csvFile">↑ Upload Dataset</label>
+
+        <label class="primary-btn" for="csvFile">
+          ↑ Upload Dataset
+        </label>
+
       </section>
 
+
+      <!-- STATISTICS -->
       <section class="stats">
-        <div class="stat-card"><p>DATASET</p><h2 id="datasetName">No dataset</h2><small>Current source</small></div>
-        <div class="stat-card"><p>TOTAL ROWS</p><h2 id="rowCount">0</h2><small>Records loaded</small></div>
-        <div class="stat-card"><p>TOTAL COLUMNS</p><h2 id="columnCount">0</h2><small>Available fields</small></div>
-        <div class="stat-card"><p>QUERIES RUN</p><h2 id="queryCount">0</h2><small>Analysis requests</small></div>
+
+        <div class="stat-card">
+          <p>DATASET</p>
+          <h2 id="datasetName">No dataset</h2>
+          <small>Current source</small>
+        </div>
+
+        <div class="stat-card">
+          <p>TOTAL ROWS</p>
+          <h2 id="rowCount">0</h2>
+          <small>Records loaded</small>
+        </div>
+
+        <div class="stat-card">
+          <p>TOTAL COLUMNS</p>
+          <h2 id="columnCount">0</h2>
+          <small>Available fields</small>
+        </div>
+
+        <div class="stat-card">
+          <p>QUERIES RUN</p>
+          <h2 id="queryCount">0</h2>
+          <small>Analysis requests</small>
+        </div>
+
       </section>
 
+
+      <!-- CHAT AND DATA EXPLORER -->
       <section class="content-grid">
+
+
+        <!-- AI CHAT PANEL -->
         <div class="panel chat-panel">
+
           <div class="panel-heading">
-            <div><h3>✦ Ask InsightStream</h3><p class="muted">Your conversational data analyst</p></div>
-            <span class="ai-tag">AI ASSISTANT</span>
+
+            <div>
+              <h3>✦ Ask InsightStream</h3>
+              <p class="muted">
+                Your conversational data analyst
+              </p>
+            </div>
+
+            <span class="ai-tag">
+              AI ASSISTANT
+            </span>
+
           </div>
+
+
+          <!-- CHAT MESSAGES -->
           <div class="chat-body" id="chatBody">
+
             <div class="assistant-message">
+
               <div class="avatar ai-avatar">✦</div>
-              <div><b>Hello! I'm InsightStream.</b><p>Upload a CSV dataset and ask me questions about your business data.</p></div>
+
+              <div>
+                <b>Hello! I'm InsightStream.</b>
+
+                <p>
+                  Upload a CSV dataset and ask me questions
+                  about your business data.
+                </p>
+              </div>
+
             </div>
+
+
+            <!-- SUGGESTED QUESTIONS -->
             <div class="suggestions">
-              <button class="suggestion">Show me the first 10 rows</button>
-              <button class="suggestion">How many records are there?</button>
-              <button class="suggestion">Show summary of my data</button>
+
+              <button class="suggestion" type="button">
+                Show me the first 10 rows
+              </button>
+
+              <button class="suggestion" type="button">
+                How many records are there?
+              </button>
+
+              <button class="suggestion" type="button">
+                Show summary of my data
+              </button>
+
             </div>
+
           </div>
+
+
+          <!-- CHAT INPUT -->
           <form id="queryForm" class="chat-input">
-            <input id="questionInput" placeholder="Ask a question about your data..." autocomplete="off">
-            <button type="submit">↑</button>
+
+            <input
+              type="text"
+              id="questionInput"
+              placeholder="Ask a question about your data..."
+              autocomplete="off"
+              required
+            >
+
+            <button type="submit" aria-label="Send question">
+              ↑
+            </button>
+
           </form>
-          <p class="input-hint">Enter to send · Upload a CSV to get started</p>
+
+          <p class="input-hint">
+            Enter to send · Upload a CSV to get started
+          </p>
+
         </div>
 
+
+
+        <!-- DATA EXPLORER -->
         <div class="panel schema-panel">
-          <div class="panel-heading"><div><h3>Data Explorer</h3><p class="muted">Dataset structure</p></div></div>
-          <div id="schemaContent" class="empty-state">No dataset loaded yet.<br>Upload a CSV file to explore its columns.</div>
+
+          <div class="panel-heading">
+
+            <div>
+              <h3>Data Explorer</h3>
+
+              <p class="muted">
+                Dataset structure
+              </p>
+            </div>
+
+          </div>
+
+          <div id="schemaContent" class="empty-state">
+            No dataset loaded yet.
+            <br>
+            Upload a CSV file to explore its columns.
+          </div>
+
         </div>
+
       </section>
 
+
+
+      <!-- ANALYSIS RESULTS -->
       <section class="panel results-panel">
-        <div class="panel-heading"><div><h3>Analysis Results</h3><p class="muted">Your query output appears here</p></div></div>
-        <div id="resultsContent" class="empty-state">Your data analysis results will appear here.</div>
-        <div class="chart-container"><canvas id="resultChart"></canvas></div>
+
+        <div class="panel-heading">
+
+          <div>
+            <h3>Analysis Results</h3>
+
+            <p class="muted">
+              Your query output appears here
+            </p>
+          </div>
+
+        </div>
+
+
+        <div id="resultsContent" class="empty-state">
+          Your data analysis results will appear here.
+        </div>
+
+
+        <!-- CHART -->
+        <div class="chart-container">
+
+          <canvas id="resultChart"></canvas>
+
+        </div>
+
       </section>
-      <footer>InsightStream · AI-Powered Conversational Business Intelligence</footer>
+
+
+      <!-- FOOTER -->
+      <footer>
+        InsightStream · AI-Powered Conversational Business Intelligence
+      </footer>
+
     </main>
+
   </div>
+
+
+  <!-- MAIN JAVASCRIPT -->
   <script src="script.js"></script>
+
 </body>
 </html>

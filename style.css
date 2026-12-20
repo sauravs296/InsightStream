@@ -1,4 +1,8 @@
 
+/* ==========================================
+   INSIGHTSTREAM - MAIN STYLESHEET
+========================================== */
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -25,7 +29,10 @@ button {
   min-height: 100vh;
 }
 
-/* SIDEBAR */
+
+/* ==========================================
+   SIDEBAR
+========================================== */
 
 .sidebar {
   width: 245px;
@@ -114,7 +121,10 @@ button {
   flex-shrink: 0;
 }
 
-/* MAIN CONTENT */
+
+/* ==========================================
+   MAIN CONTENT
+========================================== */
 
 .main {
   flex: 1;
@@ -151,7 +161,10 @@ button {
   margin-right: 6px;
 }
 
-/* WELCOME SECTION */
+
+/* ==========================================
+   WELCOME SECTION
+========================================== */
 
 .welcome {
   padding: 38px 0 28px;
@@ -200,7 +213,10 @@ h1 span {
   background: #5143cc;
 }
 
-/* STATISTICS */
+
+/* ==========================================
+   STATISTICS
+========================================== */
 
 .stats {
   display: grid;
@@ -239,7 +255,10 @@ h1 span {
   color: #999daf;
 }
 
-/* CONTENT GRID */
+
+/* ==========================================
+   CONTENT GRID
+========================================== */
 
 .content-grid {
   display: grid;
@@ -281,7 +300,10 @@ h1 span {
   white-space: nowrap;
 }
 
-/* CHAT PANEL */
+
+/* ==========================================
+   CHAT PANEL
+========================================== */
 
 .chat-body {
   min-height: 225px;
@@ -381,7 +403,10 @@ h1 span {
   margin-top: 10px;
 }
 
-/* DATA EXPLORER */
+
+/* ==========================================
+   DATA EXPLORER
+========================================== */
 
 .empty-state {
   padding: 35px 12px;
@@ -408,7 +433,10 @@ h1 span {
   color: #8d91a3;
 }
 
-/* RESULTS */
+
+/* ==========================================
+   RESULTS TABLE
+========================================== */
 
 .results-panel {
   margin-bottom: 20px;
@@ -442,6 +470,11 @@ h1 span {
   top: 0;
 }
 
+
+/* ==========================================
+   CHART
+========================================== */
+
 .chart-container {
   position: relative;
   width: 100%;
@@ -449,7 +482,10 @@ h1 span {
   margin-top: 15px;
 }
 
-/* FOOTER */
+
+/* ==========================================
+   FOOTER
+========================================== */
 
 footer {
   text-align: center;
@@ -458,9 +494,13 @@ footer {
   font-size: 11px;
 }
 
-/* TABLET */
+
+/* ==========================================
+   TABLET RESPONSIVENESS
+========================================== */
 
 @media (max-width: 900px) {
+
   .sidebar {
     width: 190px;
   }
@@ -476,11 +516,16 @@ footer {
   .content-grid {
     grid-template-columns: 1fr;
   }
+
 }
 
-/* MOBILE */
+
+/* ==========================================
+   MOBILE RESPONSIVENESS
+========================================== */
 
 @media (max-width: 600px) {
+
   .sidebar {
     width: 65px;
     padding: 20px 8px;
@@ -573,4 +618,40 @@ footer {
   footer {
     font-size: 10px;
   }
+
+}
+
+
+/* ==========================================
+   SMALL SCREEN IMPROVEMENTS
+========================================== */
+
+@media (max-width: 380px) {
+
+  .sidebar {
+    width: 52px;
+    padding: 15px 5px;
+  }
+
+  .main {
+    padding: 0 9px;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stat-card {
+    padding: 10px;
+  }
+
+  .stat-card h2 {
+    font-size: 17px;
+  }
+
+  .ai-tag {
+    font-size: 8px;
+    padding: 5px;
+  }
+
 }
