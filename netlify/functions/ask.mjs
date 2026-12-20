@@ -74,7 +74,7 @@ Return JSON only:
 `;
 
     const response = await fetch(
-      "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",
+      "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
       {
         method: "POST",
         headers: {
@@ -88,7 +88,8 @@ Return JSON only:
             }
           ],
           generationConfig: {
-            responseMimeType: "application/json"
+            responseMimeType: "application/json",
+            temperature: 0.2
           }
         })
       }
@@ -96,7 +97,6 @@ Return JSON only:
 
     const data = await response.json();
 
-    // Return the actual Gemini API error
     if (!response.ok) {
       console.error("Gemini API error:", data);
 
@@ -111,7 +111,8 @@ Return JSON only:
 
     if (!output) {
       return send({
-        error: "Gemini returned an empty response."
+        error: data.candidates?.[0]?.finishReason ||
+          "Gemini returned an empty response."
       }, 502);
     }
 
