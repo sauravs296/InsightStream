@@ -74,7 +74,7 @@ Return JSON only:
 `;
 
     const response = await fetch(
-      "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+      "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
       {
         method: "POST",
         headers: {
@@ -111,8 +111,7 @@ Return JSON only:
 
     if (!output) {
       return send({
-        error: data.candidates?.[0]?.finishReason ||
-          "Gemini returned an empty response."
+        error: "Gemini returned an empty response."
       }, 502);
     }
 
